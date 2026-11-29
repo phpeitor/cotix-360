@@ -155,6 +155,24 @@
     font-size: 12px;
 }
 
+.semaforo-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.semaforo-metric {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, .12);
+    font-size: 12px;
+    font-weight: 600;
+}
+
 @media (max-width: 767.98px) {
     .semaforo-badge {
         align-items: flex-start;
@@ -169,6 +187,10 @@
 
     .semaforo-main {
         white-space: normal;
+    }
+
+    .semaforo-metrics {
+        max-width: 100%;
     }
 }
 

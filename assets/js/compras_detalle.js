@@ -512,15 +512,25 @@ document.addEventListener("DOMContentLoaded", () => {
         const totalReceta = Number(dataAttr?.total_receta_dolares ?? 0);
         const totalIngenieria = Number(dataAttr?.total_origen_dolares ?? 0);
         const tieneReceta = totalReceta > 0;
+        const deficit = Math.max(0, totalCompra - totalReceta);
+        const porcentajeGanancia = tieneReceta ? ((totalReceta - totalCompra) / totalReceta) * 100 : 0;
+        const porcentajeTexto = `${porcentajeGanancia >= 0 ? "+" : ""}${formatNumber(porcentajeGanancia)}%`;
+        const semaforoAyuda = `${semaforo.mensaje}. Déficit = Compra - Receta, solo si es positivo. Ganancia = (Receta - Compra) / Receta.`;
 
         semaforoWrap.classList.remove("d-none");
         semaforoWrap.innerHTML = `
-            <span class="semaforo-badge semaforo-${escapeHtml(semaforo.nivel)}" data-bs-toggle="tooltip" data-bs-title="${escapeHtml(semaforo.mensaje)}">
+            <span class="semaforo-badge semaforo-${escapeHtml(semaforo.nivel)}" data-bs-toggle="tooltip" data-bs-title="${escapeHtml(semaforoAyuda)}">
                 <span class="semaforo-indicator"></span>
                 <span class="semaforo-main">${escapeHtml(resumenSemaforo(semaforo.nivel))}</span>
                 ${tieneReceta ? `
                     <span class="semaforo-diff">
                         Compra: $ ${formatNumber(totalCompra)} | Receta: $ ${formatNumber(totalReceta)} | Ingeniería: $ ${formatNumber(totalIngenieria)}
+                    </span>
+                    <span class="semaforo-metrics">
+                        ${deficit > 0 ? `<span class="semaforo-metric" aria-label="Déficit de ${formatNumber(deficit)} dólares"><i class="ti ti-alert-triangle" aria-hidden="true"></i> Déficit: $ ${formatNumber(deficit)}</span>` : ""}
+                        <span class="semaforo-metric" aria-label="Porcentaje de ganancia o pérdida respecto a la receta: ${porcentajeTexto}">
+                            <i class="ti ti-chart-line" aria-hidden="true"></i> Ganancia: ${porcentajeTexto}
+                        </span>
                     </span>
                 ` : ""}
             </span>
@@ -580,9 +590,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 `
                 : `<div class="mt-2"><span class="badge ${origenAbastecimiento ? "bg-info-subtle text-info" : "bg-light text-muted"}">${escapeHtml(origenAbastecimiento || "Sin clasificar")}</span></div>`;
 
+            const compraCerrada = String(compra?.estado || "").trim().toLowerCase() === "cerrado";
             const accionHtml = editable
                 ? `<button type="button" class="btn btn-sm btn-danger" data-delete-detalle="${item.id}" data-bs-toggle="tooltip" data-bs-title="Eliminar"><i class="ti ti-trash"></i></button>`
-                : `<span class="text-muted">-</span>`;
+                : compraCerrada
+                    ? `<span class="badge bg-secondary-subtle text-secondary border d-inline-flex align-items-center gap-1" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Compra cerrada: las acciones de sus items están bloqueadas" aria-label="Compra cerrada; acciones bloqueadas"><i class="ti ti-lock" aria-hidden="true"></i><span>Cerrado</span></span>`
+                    : `<span class="badge bg-light text-muted border d-inline-flex align-items-center gap-1" tabindex="0" data-bs-toggle="tooltip" data-bs-title="No tienes permisos para modificar este item" aria-label="Solo lectura"><i class="ti ti-eye" aria-hidden="true"></i><span>Solo lectura</span></span>`;
 
             const precioHtml = editable && verMontos()
                 ? `
