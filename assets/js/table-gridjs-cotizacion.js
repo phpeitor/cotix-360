@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const dateInput = document.getElementById("filterDate");
     const today = new Date();
     const pastDate = new Date();
-    pastDate.setDate(today.getDate() - 7);
+    pastDate.setDate(today.getDate() - 30);
     const formatISO = (d) => d.toISOString().split("T")[0]; 
     const formatFlatpickr = (d) =>
         d.toLocaleDateString("en-GB", {
@@ -124,18 +124,31 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function renderEstado(estado) {
+        const estadoTexto = String(estado ?? "");
         const map = {
-            "Borrador": "badge-outline-primary",
-            "Enviada": "badge-outline-info",
-            "Aprobada": "badge-outline-success",
-            "Anulada": "badge-outline-danger"
+            "Borrador": ["badge-outline-primary", "primary"],
+            "Enviada": ["badge-outline-info", "info"],
+            "Aprobada": ["badge-outline-success", "success"],
+            "Anulada": ["badge-outline-danger", "danger"]
         };
 
-        const cls = map[estado] || "badge-outline-secondary";
+        const status = Object.prototype.hasOwnProperty.call(map, estadoTexto)
+            ? map[estadoTexto]
+            : ["badge-outline-secondary", "secondary"];
+        const [badgeClass, statusTone] = status;
 
         return gridjs.html(
-            `<span class="badge ${cls}">${estado}</span>`
+            `<span class="badge ${badgeClass} cotix-table-status cotix-table-status--${statusTone}">${escapeHtml(estadoTexto)}</span>`
         );
+    }
+
+    function escapeHtml(value) {
+        return String(value ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
     }
 
     function renderItems(items, row) {

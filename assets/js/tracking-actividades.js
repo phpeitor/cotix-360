@@ -452,6 +452,18 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+        const appendTimelineItem = (html) => {
+            container.insertAdjacentHTML("beforeend", html);
+            const item = container.lastElementChild;
+            const activitiesList = item?.querySelector(".fase-actividades");
+            if (!item?.classList.contains("active") || !activitiesList) return;
+
+            activitiesList.classList.add("is-dataflow");
+            activitiesList.querySelectorAll("li").forEach((activity, index) => {
+                activity.style.setProperty("--activity-delay", `${Math.min(index, 6) * 220}ms`);
+            });
+        };
+
         const groups = new Map();
         actividades.forEach(a => {
             const key = normalizeFase(a.fase);
@@ -492,7 +504,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     </div>
                 </div>`;
 
-            container.insertAdjacentHTML('beforeend', html);
+            appendTimelineItem(html);
         });
 
         groups.forEach(group => {
@@ -513,7 +525,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     </div>
                 </div>`;
 
-            container.insertAdjacentHTML('beforeend', html);
+            appendTimelineItem(html);
         });
 
         pintarIndicadoresTimeline(container);
@@ -534,7 +546,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (codEl) codEl.textContent = codPublicoCompleto;
 
         const container = document.getElementById("trackingTimelineContainer");
-        if (container) container.innerHTML = '<div class="text-center py-3"><div class="spinner-border text-primary" role="status"></div></div>';
+        if (container) {
+            container.innerHTML = '<div class="text-center py-3"><div class="spinner-border text-primary" role="status"></div></div>';
+        }
 
         timelineModal?.show();
 

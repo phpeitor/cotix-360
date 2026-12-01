@@ -160,8 +160,9 @@ document.addEventListener("DOMContentLoaded", () => {
             : estado === "Anulada"
                 ? "badge-outline-danger"
                 : "badge-outline-warning";
+        const statusTone = badgeClass.replace("badge-outline-", "");
 
-        return gridjs.html(`<span class="badge ${badgeClass}">${escapeHtml(estado)}</span>`);
+        return gridjs.html(`<span class="badge ${badgeClass} cotix-table-status cotix-table-status--${statusTone}">${escapeHtml(estado)}</span>`);
     }
 
     function renderSemaforo(value, row) {
@@ -170,12 +171,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (nivel === "gris") {
             return gridjs.html(`<span class="text-muted">-</span>`);
         }
-
-        const map = {
-            verde: "bg-success",
-            naranja: "bg-warning",
-            rojo: "bg-danger"
-        };
 
         const totalCompra = Number(semaforo.total_compra_dolares ?? 0);
         const totalReceta = Number(semaforo.total_receta_dolares ?? 0);
@@ -189,12 +184,20 @@ document.addEventListener("DOMContentLoaded", () => {
             : nivel === "rojo"
                 ? "Supera"
                 : "En rango";
+        const statusClass = ["verde", "naranja", "rojo"].includes(nivel) ? nivel : "gris";
+        const tooltipText = `${String(semaforo.mensaje || nivel)}${diffTexto ? ` (${diffTexto})` : ""}`;
 
         return gridjs.html(`
-            <span class="badge ${map[nivel] || "bg-secondary"} compras-semaforo-badge"
+            <span class="compras-semaforo-badge compras-semaforo-${statusClass}"
                   data-bs-toggle="tooltip"
-                  data-bs-title="${escapeHtml(String(semaforo.mensaje || nivel))}${diffTexto ? ` (${diffTexto})` : ""}">
-                <i class="ti ti-circle-filled fs-10 me-1"></i>${label}${diffTexto ? ` ${diffTexto}` : ""}
+                  data-bs-title="${escapeHtml(tooltipText)}"
+                  aria-label="${escapeHtml(`${label}${diffTexto ? `, ${diffTexto}` : ""}. ${String(semaforo.mensaje || nivel)}`)}"
+                  tabindex="0">
+                <span class="compras-semaforo-indicator" aria-hidden="true"></span>
+                <span class="compras-semaforo-copy">
+                    <span class="compras-semaforo-label">${escapeHtml(label)}</span>
+                    ${diffTexto ? `<span class="compras-semaforo-diff">${escapeHtml(diffTexto)}</span>` : ""}
+                </span>
             </span>
         `);
     }

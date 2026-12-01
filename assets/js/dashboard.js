@@ -511,6 +511,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         return `<span class="text-muted fs-10">${items[0]}</span>`;
     }
 
+    function setCardVariationTooltip(element, title) {
+        element.dataset.dashboardVariationTitle = title;
+        element.setAttribute("data-bs-title", title);
+        window.bootstrap?.Tooltip?.getInstance(element)?.setContent({
+            ".tooltip-inner": title
+        });
+    }
+
     function renderCardVariation(key, currentValue, previousValue) {
         const element = document.querySelector(`[data-dashboard-variation="${key}"]`);
         if (!element) return;
@@ -523,11 +531,11 @@ document.addEventListener("DOMContentLoaded", async () => {
             if (current === 0) {
                 element.classList.add("text-muted");
                 element.innerHTML = '<i class="ti ti-minus"></i><span>0.00%</span>';
-                element.title = "Sin variación en los períodos comparados";
+                setCardVariationTooltip(element, "Sin variación en los períodos comparados");
             } else {
                 element.classList.add("text-success");
                 element.innerHTML = '<i class="ti ti-sparkles"></i><span>Nuevo</span>';
-                element.title = "Actividad nueva: no hubo registros en los 7 días anteriores";
+                setCardVariationTooltip(element, "Actividad nueva: no hubo registros en los 7 días anteriores");
             }
             return;
         }
@@ -542,7 +550,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             <i class="ti ${isIncrease ? "ti-caret-up-filled" : isDecrease ? "ti-caret-down-filled" : "ti-minus"}"></i>
             <span>${isIncrease ? "+" : isDecrease ? "-" : ""}${roundedVariation}%</span>
         `;
-        element.title = `Variación de ${roundedVariation}% frente a los 7 días anteriores`;
+        setCardVariationTooltip(element, `Variación de ${roundedVariation}% frente a los 7 días anteriores`);
     }
 
     async function loadVariations(startDate, endDate) {
@@ -562,7 +570,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             const period = result.data.periodo;
             document.querySelectorAll("[data-dashboard-variation]").forEach((element) => {
-                element.title = `${element.title.split(".")[0]}. Período: ${period.inicio} al ${period.fin}; comparación: ${period.anterior_inicio} al ${period.anterior_fin}.`;
+                const title = element.dataset.dashboardVariationTitle;
+                if (!title) return;
+                setCardVariationTooltip(element, `${title}. Período: ${period.inicio} al ${period.fin}; comparación: ${period.anterior_inicio} al ${period.anterior_fin}.`);
             });
         } catch (error) {
             console.error("Dashboard variations:", error);
