@@ -160,8 +160,9 @@ document.addEventListener("DOMContentLoaded", () => {
             : estadoNormalizado === "PREVALIDACION - VALIDADO"
                 ? "Validado"
                 : estado;
+        const statusTone = badgeClass.replace("badge-outline-", "");
 
-        return gridjs.html(`<span class="badge ${badgeClass}" title="${escapeHtml(estado)}">${escapeHtml(etiqueta)}</span>`);
+        return gridjs.html(`<span class="badge ${badgeClass} cotix-table-status cotix-table-status--${statusTone}" data-bs-toggle="tooltip" data-bs-title="${escapeHtml(estado)}" tabindex="0">${escapeHtml(etiqueta)}</span>`);
     }
 
     function renderRecetaCliente(nombre, row) {

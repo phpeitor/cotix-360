@@ -83,7 +83,7 @@ require_once ROOT . '/controller/check_session.php';
                             <div class="col">
                                 <div class="card">
                                     <div class="card-body">
-                                        <h5 class="text-muted fs-13 text-uppercase" title="Total Usuarios"> Usuarios</h5>
+                                        <h5 class="text-muted fs-13 text-uppercase" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Total Usuarios"> Usuarios</h5>
                                         <div class="d-flex align-items-center justify-content-center gap-2 my-2 py-1">
                                             <div class="user-img fs-42 flex-shrink-0">
                                                 <span class="avatar-title text-bg-primary rounded-circle fs-22">
@@ -93,7 +93,7 @@ require_once ROOT . '/controller/check_session.php';
                                             <h3 id="total_user" class="mb-0 fw-bold">0</h3>
                                         </div>
                                         <p class="mb-0 text-muted">
-                                            <span class="dashboard-card-change" data-dashboard-variation="usuarios" title="Variación del período seleccionado"></span>
+                                            <span class="dashboard-card-change" data-dashboard-variation="usuarios" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Variación del período seleccionado"></span>
                                         </p>
                                     </div>
                                 </div>
@@ -102,7 +102,7 @@ require_once ROOT . '/controller/check_session.php';
                             <div class="col">
                                 <div class="card">
                                     <div class="card-body">
-                                        <h5 class="text-muted fs-13 text-uppercase" title="Total Cotizaciones"> Cotizaciones</h5>
+                                        <h5 class="text-muted fs-13 text-uppercase" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Total Cotizaciones"> Cotizaciones</h5>
                                         <div class="d-flex align-items-center justify-content-center gap-2 my-2 py-1">
                                             <div class="user-img fs-42 flex-shrink-0">
                                                 <span class="avatar-title text-bg-primary rounded-circle fs-22">
@@ -112,7 +112,7 @@ require_once ROOT . '/controller/check_session.php';
                                             <h3 id="total_cotizacion" class="mb-0 fw-bold">0</h3>
                                         </div>
                                         <p class="mb-0 text-muted">
-                                            <span class="dashboard-card-change" data-dashboard-variation="cotizaciones" title="Variación del período seleccionado"></span>
+                                            <span class="dashboard-card-change" data-dashboard-variation="cotizaciones" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Variación del período seleccionado"></span>
                                         </p>
                                     </div>
                                 </div>
@@ -121,7 +121,7 @@ require_once ROOT . '/controller/check_session.php';
                             <div class="col">
                                 <div class="card">
                                     <div class="card-body">
-                                        <h5 class="text-muted fs-13 text-uppercase" title="Total Items"> Items</h5>
+                                        <h5 class="text-muted fs-13 text-uppercase" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Total Items"> Items</h5>
                                         <div class="d-flex align-items-center justify-content-center gap-2 my-2 py-1">
                                             <div class="user-img fs-42 flex-shrink-0">
                                                 <span class="avatar-title text-bg-primary rounded-circle fs-22">
@@ -131,7 +131,7 @@ require_once ROOT . '/controller/check_session.php';
                                             <h3 id="total_item" class="mb-0 fw-bold">0</h3>
                                         </div>
                                         <p class="mb-0 text-muted">
-                                            <span class="dashboard-card-change" data-dashboard-variation="items" title="Variación del período seleccionado"></span>
+                                            <span class="dashboard-card-change" data-dashboard-variation="items" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Variación del período seleccionado"></span>
                                         </p>
                                     </div>
                                 </div>
@@ -140,7 +140,7 @@ require_once ROOT . '/controller/check_session.php';
                             <div class="col">
                                 <div class="card">
                                     <div class="card-body">
-                                        <h5 class="text-muted fs-13 text-uppercase" title="Total Excels"> Excels</h5>
+                                        <h5 class="text-muted fs-13 text-uppercase" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Total Excels"> Excels</h5>
                                         <div class="d-flex align-items-center justify-content-center gap-2 my-2 py-1">
                                             <div class="user-img fs-42 flex-shrink-0">
                                                 <span class="avatar-title text-bg-primary rounded-circle fs-22">
@@ -150,7 +150,7 @@ require_once ROOT . '/controller/check_session.php';
                                             <h3 id="total_carga" class="mb-0 fw-bold">0</h3>
                                         </div>
                                         <p class="mb-0 text-muted">
-                                            <span class="dashboard-card-change" data-dashboard-variation="carga" title="Variación del período seleccionado"></span>
+                                            <span class="dashboard-card-change" data-dashboard-variation="carga" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Variación del período seleccionado"></span>
                                         </p>
                                     </div>
                                 </div>
@@ -159,7 +159,7 @@ require_once ROOT . '/controller/check_session.php';
                             <div class="col">
                                 <div class="card">
                                     <div class="card-body">
-                                        <h5 class="text-muted fs-13 text-uppercase" title="Total Recetas"> Recetas</h5>
+                                        <h5 class="text-muted fs-13 text-uppercase" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Total Recetas"> Recetas</h5>
                                         <div class="d-flex align-items-center justify-content-center gap-2 my-2 py-1">
                                             <div class="user-img fs-42 flex-shrink-0">
                                                 <span class="avatar-title text-bg-primary rounded-circle fs-22">
@@ -169,7 +169,7 @@ require_once ROOT . '/controller/check_session.php';
                                             <h3 id="total_receta" class="mb-0 fw-bold">0</h3>
                                         </div>
                                         <p class="mb-0 text-muted">
-                                            <span class="dashboard-card-change" data-dashboard-variation="recetas" title="Variación del período seleccionado"></span>
+                                            <span class="dashboard-card-change" data-dashboard-variation="recetas" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Variación del período seleccionado"></span>
                                         </p>
                                     </div>
                                 </div>
@@ -178,7 +178,7 @@ require_once ROOT . '/controller/check_session.php';
                             <div class="col">
                                 <div class="card">
                                     <div class="card-body">
-                                        <h5 class="text-muted fs-13 text-uppercase" title="Total Items"> Items Receta</h5>
+                                        <h5 class="text-muted fs-13 text-uppercase" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Total Items"> Items Receta</h5>
                                         <div class="d-flex align-items-center justify-content-center gap-2 my-2 py-1">
                                             <div class="user-img fs-42 flex-shrink-0">
                                                 <span class="avatar-title text-bg-primary rounded-circle fs-22">
@@ -188,7 +188,7 @@ require_once ROOT . '/controller/check_session.php';
                                             <h3 id="total_item_receta" class="mb-0 fw-bold">0</h3>
                                         </div>
                                         <p class="mb-0 text-muted">
-                                            <span class="dashboard-card-change" data-dashboard-variation="receta_items" title="Variación del período seleccionado"></span>
+                                            <span class="dashboard-card-change" data-dashboard-variation="receta_items" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Variación del período seleccionado"></span>
                                         </p>
                                     </div>
                                 </div>
@@ -197,7 +197,7 @@ require_once ROOT . '/controller/check_session.php';
                             <div class="col">
                                 <div class="card">
                                     <div class="card-body">
-                                        <h5 class="text-muted fs-13 text-uppercase" title="Total Productos Receta"> Productos Receta</h5>
+                                        <h5 class="text-muted fs-13 text-uppercase" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Total Productos Receta"> Productos Receta</h5>
                                         <div class="d-flex align-items-center justify-content-center gap-2 my-2 py-1">
                                             <div class="user-img fs-42 flex-shrink-0">
                                                 <span class="avatar-title text-bg-primary rounded-circle fs-22">
@@ -207,7 +207,7 @@ require_once ROOT . '/controller/check_session.php';
                                             <h3 id="total_receta_producto" class="mb-0 fw-bold">0</h3>
                                         </div>
                                         <p class="mb-0 text-muted">
-                                            <span class="dashboard-card-change" data-dashboard-variation="productos" title="Variación del período seleccionado"></span>
+                                            <span class="dashboard-card-change" data-dashboard-variation="productos" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Variación del período seleccionado"></span>
                                         </p>
                                     </div>
                                 </div>
@@ -216,7 +216,7 @@ require_once ROOT . '/controller/check_session.php';
                             <div class="col">
                                 <div class="card">
                                     <div class="card-body">
-                                        <h5 class="text-muted fs-13 text-uppercase" title="Total Servicios Receta"> Servicios Receta</h5>
+                                        <h5 class="text-muted fs-13 text-uppercase" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Total Servicios Receta"> Servicios Receta</h5>
                                         <div class="d-flex align-items-center justify-content-center gap-2 my-2 py-1">
                                             <div class="user-img fs-42 flex-shrink-0">
                                                 <span class="avatar-title text-bg-primary rounded-circle fs-22">
@@ -226,7 +226,7 @@ require_once ROOT . '/controller/check_session.php';
                                             <h3 id="total_receta_servicio" class="mb-0 fw-bold">0</h3>
                                         </div>
                                         <p class="mb-0 text-muted">
-                                            <span class="dashboard-card-change" data-dashboard-variation="servicios" title="Variación del período seleccionado"></span>
+                                            <span class="dashboard-card-change" data-dashboard-variation="servicios" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Variación del período seleccionado"></span>
                                         </p>
                                     </div>
                                 </div>
@@ -402,7 +402,7 @@ require_once ROOT . '/controller/check_session.php';
     <script src="./assets/js/apexcharts.min.js"></script>
     <script src="./assets/js/formUtils.js?v=2.1"></script>
     <script src="./assets/js/dashboard-sales.js?v=1.2"></script>
-    <script src="./assets/js/dashboard.js?v=2.10"></script>
+    <script src="./assets/js/dashboard.js?v=2.11"></script>
     <script src="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/alertify.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/blueimp-md5/2.19.0/js/md5.min.js"></script>
 </body>

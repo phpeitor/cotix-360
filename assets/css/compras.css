@@ -1,6 +1,126 @@
 .compras-semaforo-badge {
+    --compras-semaforo-color: #64748b;
+    --compras-semaforo-text: #475569;
+    --compras-semaforo-bg: #f1f5f9;
+    --compras-semaforo-border: #cbd5e1;
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
     max-width: 145px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    min-height: 36px;
+    padding: .35rem .65rem .35rem .5rem;
+    border: 1px solid var(--compras-semaforo-border);
+    border-radius: 999px;
+    color: var(--compras-semaforo-text);
+    background: var(--compras-semaforo-bg);
+    font-size: .72rem;
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: left;
+    white-space: normal;
+    transition: transform .18s ease, box-shadow .18s ease;
+    animation: compras-semaforo-enter .36s ease-out both;
+}
+
+.compras-semaforo-badge:hover,
+.compras-semaforo-badge:focus-visible {
+    z-index: 1;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(15, 23, 42, .14);
+}
+
+.compras-semaforo-badge:focus-visible {
+    outline: 2px solid var(--compras-semaforo-color);
+    outline-offset: 2px;
+}
+
+.compras-semaforo-verde {
+    --compras-semaforo-color: #16a34a;
+    --compras-semaforo-text: #166534;
+    --compras-semaforo-bg: #f0fdf4;
+    --compras-semaforo-border: #bbf7d0;
+}
+
+.compras-semaforo-naranja {
+    --compras-semaforo-color: #ea580c;
+    --compras-semaforo-text: #9a3412;
+    --compras-semaforo-bg: #fff7ed;
+    --compras-semaforo-border: #fed7aa;
+}
+
+.compras-semaforo-rojo {
+    --compras-semaforo-color: #dc2626;
+    --compras-semaforo-text: #991b1b;
+    --compras-semaforo-bg: #fef2f2;
+    --compras-semaforo-border: #fecaca;
+}
+
+.compras-semaforo-indicator {
+    position: relative;
+    flex: 0 0 .6rem;
+    width: .6rem;
+    height: .6rem;
+    border-radius: 50%;
+    background: var(--compras-semaforo-color);
+    box-shadow: 0 0 0 3px var(--compras-semaforo-border);
+}
+
+.compras-semaforo-indicator::after {
+    position: absolute;
+    inset: -4px;
+    border: 1px solid var(--compras-semaforo-color);
+    border-radius: inherit;
+    content: "";
+    animation: compras-semaforo-pulse 2s ease-out infinite;
+}
+
+.compras-semaforo-copy {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: .14rem;
+}
+
+.compras-semaforo-label {
+    letter-spacing: .025em;
+    text-transform: uppercase;
+}
+
+.compras-semaforo-diff {
+    font-size: .66rem;
+    font-weight: 500;
+    opacity: .82;
+}
+
+@keyframes compras-semaforo-enter {
+    from {
+        opacity: 0;
+        transform: translateY(4px) scale(.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes compras-semaforo-pulse {
+    0% {
+        opacity: .55;
+        transform: scale(.65);
+    }
+
+    75%,
+    100% {
+        opacity: 0;
+        transform: scale(1.75);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .compras-semaforo-badge,
+    .compras-semaforo-indicator::after {
+        animation: none;
+        transition: none;
+    }
 }

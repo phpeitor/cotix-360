@@ -189,7 +189,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const idReceta = String(row?.cells?.[2]?.data ?? "").trim();
         const label = esReceta ? "Receta" : "Manual";
         const cls = esReceta ? "badge-outline-info" : "badge-outline-secondary";
-        const badge = `<span class="badge ${cls}">${label}</span>`;
+        const originClass = esReceta ? "recipe" : "manual";
+        const badge = `<span class="badge ${cls} tracking-grid-label tracking-grid-origin tracking-grid-origin--${originClass}">${label}</span>`;
 
         if (puedeVerReceta && esReceta && idReceta && typeof md5 === "function") {
             const hash = md5(idReceta);
@@ -210,7 +211,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const estado = String(cell || "abierto").trim();
         const cls = estado === "cerrado" ? "badge-outline-danger" : "badge-outline-primary";
         const label = estado === "cerrado" ? "Cerrado" : "Abierto";
-        return gridjs.html(`<span class="badge ${cls}">${label}</span>`);
+        const stateClass = estado === "cerrado" ? "closed" : "open";
+        return gridjs.html(`<span class="badge ${cls} tracking-grid-label tracking-grid-state tracking-grid-state--${stateClass}">${label}</span>`);
     }
 
     function renderAcciones(row) {

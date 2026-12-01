@@ -457,3 +457,180 @@
     border-color: rgba(13, 110, 253, .25);
     background: rgba(13, 110, 253, .04);
 }
+
+.tracking-grid-label {
+    --tracking-label-color: #475569;
+    --tracking-label-bg: #f1f5f9;
+    --tracking-label-border: #cbd5e1;
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .34rem .68rem .34rem .5rem;
+    border: 1px solid var(--tracking-label-border);
+    border-radius: 999px;
+    color: var(--tracking-label-color);
+    background: var(--tracking-label-bg);
+    font-size: .74rem;
+    font-weight: 700;
+    line-height: 1;
+    transition: transform .18s ease, box-shadow .18s ease;
+    animation: tracking-label-in .3s ease-out both;
+}
+
+.tracking-grid-label:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(15, 23, 42, .14);
+}
+
+.tracking-grid-label::before {
+    width: .44rem;
+    height: .44rem;
+    flex: 0 0 .44rem;
+    border-radius: 50%;
+    background: var(--tracking-label-color);
+    box-shadow: 0 0 0 3px var(--tracking-label-border);
+    content: "";
+}
+
+.tracking-grid-origin--recipe {
+    --tracking-label-color: #087ea4;
+    --tracking-label-bg: #ecfeff;
+    --tracking-label-border: #a5f3fc;
+}
+
+.tracking-grid-origin--manual {
+    --tracking-label-color: #475569;
+    --tracking-label-bg: #f1f5f9;
+    --tracking-label-border: #cbd5e1;
+}
+
+.tracking-grid-state--open {
+    --tracking-label-color: #166534;
+    --tracking-label-bg: #f0fdf4;
+    --tracking-label-border: #bbf7d0;
+}
+
+.tracking-grid-state--closed {
+    --tracking-label-color: #991b1b;
+    --tracking-label-bg: #fef2f2;
+    --tracking-label-border: #fecaca;
+}
+
+html[data-bs-theme="dark"] .tracking-grid-origin--recipe {
+    --tracking-label-color: #a5f3fc;
+    --tracking-label-bg: rgba(8, 145, 178, .16);
+    --tracking-label-border: rgba(34, 211, 238, .34);
+}
+
+html[data-bs-theme="dark"] .tracking-grid-origin--manual {
+    --tracking-label-color: #cbd5e1;
+    --tracking-label-bg: rgba(100, 116, 139, .2);
+    --tracking-label-border: rgba(148, 163, 184, .34);
+}
+
+html[data-bs-theme="dark"] .tracking-grid-state--open {
+    --tracking-label-color: #bbf7d0;
+    --tracking-label-bg: rgba(22, 163, 74, .16);
+    --tracking-label-border: rgba(74, 222, 128, .34);
+}
+
+html[data-bs-theme="dark"] .tracking-grid-state--closed {
+    --tracking-label-color: #fecaca;
+    --tracking-label-bg: rgba(220, 38, 38, .16);
+    --tracking-label-border: rgba(248, 113, 113, .34);
+}
+
+.fase-actividades.is-dataflow li {
+    position: relative;
+    overflow: hidden;
+    animation: tracking-subactivity-in .36s ease-out both;
+    animation-delay: var(--activity-delay, 0ms);
+}
+
+.fase-actividades.is-dataflow li::after {
+    position: absolute;
+    inset: 0;
+    transform: translateX(-110%);
+    background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(59, 130, 246, .04) 38%,
+        rgba(59, 130, 246, .2) 50%,
+        transparent 70%
+    );
+    content: "";
+    pointer-events: none;
+    animation: tracking-subactivity-sweep .8s ease-out both;
+    animation-delay: calc(var(--activity-delay, 0ms) + 140ms);
+}
+
+.fase-actividades.is-dataflow .timeline-color-indicator {
+    position: relative;
+}
+
+.fase-actividades.is-dataflow .timeline-color-indicator::after {
+    position: absolute;
+    inset: -4px;
+    transform: scale(.65);
+    border: 1px solid rgba(59, 130, 246, .55);
+    border-radius: 50%;
+    content: "";
+    animation: tracking-subactivity-pulse .7s ease-out both;
+    animation-delay: calc(var(--activity-delay, 0ms) + 80ms);
+}
+
+@keyframes tracking-label-in {
+    from {
+        opacity: 0;
+        transform: translateY(3px) scale(.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes tracking-subactivity-in {
+    from {
+        opacity: 0;
+        transform: translateX(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes tracking-subactivity-sweep {
+    0% {
+        transform: translateX(-110%);
+    }
+
+    100% {
+        transform: translateX(110%);
+    }
+}
+
+@keyframes tracking-subactivity-pulse {
+    0% {
+        opacity: .7;
+        transform: scale(.65);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.5);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tracking-grid-label,
+    .fase-actividades.is-dataflow li,
+    .fase-actividades.is-dataflow li::after,
+    .fase-actividades.is-dataflow .timeline-color-indicator::after {
+        animation: none;
+        transition: none;
+    }
+}
