@@ -512,10 +512,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const totalReceta = Number(dataAttr?.total_receta_dolares ?? 0);
         const totalIngenieria = Number(dataAttr?.total_origen_dolares ?? 0);
         const tieneReceta = totalReceta > 0;
+        const ahorro = Math.max(0, totalReceta - totalCompra);
         const deficit = Math.max(0, totalCompra - totalReceta);
         const porcentajeGanancia = tieneReceta ? ((totalReceta - totalCompra) / totalReceta) * 100 : 0;
         const porcentajeTexto = `${porcentajeGanancia >= 0 ? "+" : ""}${formatNumber(porcentajeGanancia)}%`;
-        const semaforoAyuda = `${semaforo.mensaje}. Déficit = Compra - Receta, solo si es positivo. Ganancia = (Receta - Compra) / Receta.`;
+        const semaforoAyuda = `${semaforo.mensaje}. Ahorro = Receta - Compra y déficit = Compra - Receta, mostrando solo el valor positivo. Ganancia = (Receta - Compra) / Receta.`;
 
         semaforoWrap.classList.remove("d-none");
         semaforoWrap.innerHTML = `
@@ -527,6 +528,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         Compra: $ ${formatNumber(totalCompra)} | Receta: $ ${formatNumber(totalReceta)} | Ingeniería: $ ${formatNumber(totalIngenieria)}
                     </span>
                     <span class="semaforo-metrics">
+                        ${ahorro > 0 ? `<span class="semaforo-metric" aria-label="Ahorro de ${formatNumber(ahorro)} dólares"><i class="ti ti-trending-down" aria-hidden="true"></i> Ahorro: $ ${formatNumber(ahorro)}</span>` : ""}
                         ${deficit > 0 ? `<span class="semaforo-metric" aria-label="Déficit de ${formatNumber(deficit)} dólares"><i class="ti ti-alert-triangle" aria-hidden="true"></i> Déficit: $ ${formatNumber(deficit)}</span>` : ""}
                         <span class="semaforo-metric" aria-label="Porcentaje de ganancia o pérdida respecto a la receta: ${porcentajeTexto}">
                             <i class="ti ti-chart-line" aria-hidden="true"></i> Ganancia: ${porcentajeTexto}

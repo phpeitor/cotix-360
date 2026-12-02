@@ -92,6 +92,12 @@
     opacity: .82;
 }
 
+.compras-semaforo-value {
+    font-size: .68rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
 @keyframes compras-semaforo-enter {
     from {
         opacity: 0;

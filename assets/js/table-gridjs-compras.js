@@ -182,24 +182,41 @@ document.addEventListener("DOMContentLoaded", () => {
         const label = nivel === "verde"
             ? "Mejora"
             : nivel === "rojo"
-                ? "Supera"
+                ? "Déficit"
                 : "En rango";
         const statusClass = ["verde", "naranja", "rojo"].includes(nivel) ? nivel : "gris";
-        const tooltipText = `${String(semaforo.mensaje || nivel)}${diffTexto ? ` (${diffTexto})` : ""}`;
+        const diferenciaValor = Math.abs(totalCompra - referencia);
+        const valorTexto = nivel === "verde"
+            ? `Ahorro ${formatoValorSemaforo(diferenciaValor)}`
+            : nivel === "rojo"
+                ? `Déficit ${formatoValorSemaforo(diferenciaValor)}`
+                : "";
+        const tooltipText = `${String(semaforo.mensaje || nivel)}${diffTexto ? ` (${diffTexto})` : ""}${valorTexto ? `. ${valorTexto}` : ""}`;
+        const ariaLabel = `${label}${diffTexto ? `, ${diffTexto}` : ""}${valorTexto ? `, ${valorTexto}` : ""}. ${String(semaforo.mensaje || nivel)}`;
 
         return gridjs.html(`
             <span class="compras-semaforo-badge compras-semaforo-${statusClass}"
                   data-bs-toggle="tooltip"
                   data-bs-title="${escapeHtml(tooltipText)}"
-                  aria-label="${escapeHtml(`${label}${diffTexto ? `, ${diffTexto}` : ""}. ${String(semaforo.mensaje || nivel)}`)}"
+                  aria-label="${escapeHtml(ariaLabel)}"
                   tabindex="0">
                 <span class="compras-semaforo-indicator" aria-hidden="true"></span>
                 <span class="compras-semaforo-copy">
                     <span class="compras-semaforo-label">${escapeHtml(label)}</span>
                     ${diffTexto ? `<span class="compras-semaforo-diff">${escapeHtml(diffTexto)}</span>` : ""}
+                    ${valorTexto ? `<span class="compras-semaforo-value">${escapeHtml(valorTexto)}</span>` : ""}
                 </span>
             </span>
         `);
+    }
+
+    function formatoValorSemaforo(value) {
+        return new Intl.NumberFormat("en-US", {
+            style: "currency",
+            currency: "USD",
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }).format(value);
     }
 
     function formatoDiferenciaSemaforo(diff) {
