@@ -204,28 +204,64 @@
         <!-- Apps Dropdown -->
         <div class="topbar-item d-none d-sm-flex">
             <div class="dropdown">
-                <button class="topbar-link btn btn-outline-primary btn-icon dropdown-toggle drop-arrow-none" data-bs-toggle="dropdown" data-bs-offset="0,24" type="button" aria-haspopup="false" aria-expanded="false">
+                <button class="topbar-link btn btn-outline-primary btn-icon dropdown-toggle drop-arrow-none" data-bs-toggle="dropdown" data-bs-offset="0,24" type="button" aria-label="Abrir accesos rápidos" aria-haspopup="true" aria-expanded="false" aria-controls="quickLinksMenu">
                     <i class="ti ti-apps fs-22"></i>
                 </button>
-                <div class="dropdown-menu dropdown-menu-end dropdown-menu-lg p-0">
+                <div class="dropdown-menu dropdown-menu-end dropdown-menu-lg p-0" id="quickLinksMenu">
                     <div class="p-2">
                         <div class="row g-0">
-                            <div class="col">
-                                <a class="dropdown-icon-item" href="#">
-                                    <img src="./assets/images/brands/slack.svg" alt="slack">
-                                    <span>Slack</span>
-                                </a>
-                            </div>
-                            <div class="col">
-                                <a class="dropdown-icon-item" href="#">
-                                    <img src="./assets/images/brands/gitlab.svg" alt="Github">
-                                    <span>Gitlab</span>
-                                </a>
-                            </div>
-                            <div class="col">
-                                <a class="dropdown-icon-item" href="#">
-                                    <img src="./assets/images/brands/google-cloud.svg" alt="Google">
+                            <div class="col-4">
+                                <a class="dropdown-icon-item" href="https://www.google.com/" target="_blank" rel="noopener noreferrer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Google">
+                                    <i class="ti ti-brand-google fs-24 text-primary" aria-hidden="true"></i>
                                     <span>Google</span>
+                                </a>
+                            </div>
+                            <div class="col-4">
+                                <a class="dropdown-icon-item" href="https://mgindusol.com/" target="_blank" rel="noopener noreferrer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="MG Indusol">
+                                    <i class="ti ti-building-factory-2 fs-24 text-warning" aria-hidden="true"></i>
+                                    <span>MG Indusol</span>
+                                </a>
+                            </div>
+                            <div class="col-4">
+                                <a class="dropdown-icon-item" href="https://mail.google.com/" target="_blank" rel="noopener noreferrer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Gmail">
+                                    <i class="ti ti-brand-gmail fs-24 text-danger" aria-hidden="true"></i>
+                                    <span>Gmail</span>
+                                </a>
+                            </div>
+                            <div class="col-4">
+                                <a class="dropdown-icon-item" href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Drive">
+                                    <i class="ti ti-brand-google-drive fs-24 text-success" aria-hidden="true"></i>
+                                    <span>Drive</span>
+                                </a>
+                            </div>
+                            <div class="col-4">
+                                <a class="dropdown-icon-item" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Maps">
+                                    <i class="ti ti-brand-google-maps fs-24 text-info" aria-hidden="true"></i>
+                                    <span>Maps</span>
+                                </a>
+                            </div>
+                            <div class="col-4">
+                                <a class="dropdown-icon-item" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="WhatsApp Web">
+                                    <i class="ti ti-brand-whatsapp fs-24 text-success" aria-hidden="true"></i>
+                                    <span>WhatsApp Web</span>
+                                </a>
+                            </div>
+                            <div class="col-4">
+                                <a class="dropdown-icon-item" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="YouTube">
+                                    <i class="ti ti-brand-youtube fs-24 text-danger" aria-hidden="true"></i>
+                                    <span>YouTube</span>
+                                </a>
+                            </div>
+                            <div class="col-4">
+                                <a class="dropdown-icon-item" href="https://calendar.google.com/" target="_blank" rel="noopener noreferrer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Google Calendar">
+                                    <i class="ti ti-calendar fs-24 text-primary" aria-hidden="true"></i>
+                                    <span>Calendar</span>
+                                </a>
+                            </div>
+                            <div class="col-4">
+                                <a class="dropdown-icon-item" href="https://translate.google.com/" target="_blank" rel="noopener noreferrer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Google Translate">
+                                    <i class="ti ti-language fs-24 text-info" aria-hidden="true"></i>
+                                    <span>Translate</span>
                                 </a>
                             </div>
                         </div>
