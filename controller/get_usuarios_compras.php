@@ -11,9 +11,9 @@ try {
         http_response_code(401);
         throw new RuntimeException('Sesión expirada o usuario no autenticado');
     }
-    if (!in_array((int)($_SESSION['session_cargo'] ?? 0), [1, 3], true)) {
+    if (!in_array((int)($_SESSION['session_cargo'] ?? 0), [1, 3, 8], true)) {
         http_response_code(403);
-        throw new RuntimeException('Solo Administración y Supervisión pueden asignar a Compras');
+        throw new RuntimeException('Solo Administración, Supervisión o Coordinación pueden asignar a Compras');
     }
 
     $receta = new Receta();

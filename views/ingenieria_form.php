@@ -3,7 +3,7 @@ require_once __DIR__ . '/../config/bootstrap.php';
 require_once ROOT . '/controller/check_session.php';
 $ocultarPreciosIngenieria = in_array((int)($_SESSION['session_cargo'] ?? 0), [3, 6], true);
 $esCargoIngenieria = (int)($_SESSION['session_cargo'] ?? 0) === 6;
-$puedeValidarIngenieria = in_array((int)($_SESSION['session_cargo'] ?? 0), [1, 3], true);
+$puedeValidarIngenieria = in_array((int)($_SESSION['session_cargo'] ?? 0), [1, 3, 8], true);
 $puedeVerHistorialIngenieria = in_array((int)($_SESSION['session_cargo'] ?? 0), [1, 3, 8], true);
 $puedeEditarNombreReceta = (int)($_SESSION['session_cargo'] ?? 0) === 1;
 ?>
@@ -442,6 +442,6 @@ $puedeEditarNombreReceta = (int)($_SESSION['session_cargo'] ?? 0) === 1;
     <script src="./assets/js/vendor.min.js"></script>
     <script src="./assets/js/app.js?v=1.7"></script>
     <script src="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/alertify.min.js"></script>
-    <script src="./assets/js/ingenieria_form.js?v=3.5"></script>
+    <script src="./assets/js/ingenieria_form.js?v=3.8"></script>
 </body>
 </html>

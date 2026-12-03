@@ -13,9 +13,9 @@ try {
         throw new Exception('Sesión expirada o usuario no autenticado');
     }
     $cargo = (int)($_SESSION['session_cargo'] ?? 0);
-    if (!in_array($cargo, [1, 3], true)) {
+    if (!in_array($cargo, [1, 3, 8], true)) {
         http_response_code(403);
-        throw new RuntimeException('Solo Administración y Supervisión pueden validar la prevalidación');
+        throw new RuntimeException('Solo Administración, Supervisión o Coordinación pueden validar la prevalidación');
     }
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         http_response_code(405);

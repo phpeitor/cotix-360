@@ -11,7 +11,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const totalItemEl = document.getElementById("total_item");
     const totalSolesEl = document.getElementById("total_soles");
     const totalDolaresEl = document.getElementById("total_dolares");
-    const totalPeruEl = document.getElementById("total_peru");
     const totalPeruDolaresEl = document.getElementById("total_peru_dolares");
     const tipoCambioEl = document.getElementById("tipo_cambio_sunat");
     const btnEditTipoCambio = document.getElementById("btnEditTipoCambio");
@@ -28,6 +27,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnGuardarRecetaCategoria = document.getElementById("btnGuardarRecetaCategoria");
     const totalFormulaDolaresEl = document.getElementById("totalFormulaDolares");
     const totalMargenFormulaDolaresEl = document.getElementById("totalMargenFormulaDolares");
+    const totalFormulaDolaresResumenEl = document.getElementById("totalFormulaDolaresResumen");
+    const totalMargenFormulaDolaresResumenEl = document.getElementById("totalMargenFormulaDolaresResumen");
+    const margenPromedioFormulaEl = document.getElementById("margenPromedioFormula");
+    const margenPromedioFormulaResumenEl = document.getElementById("margenPromedioFormulaResumen");
     const categoriaDetalleModalEl = document.getElementById("categoria-detalle-modal");
     const categoriaDetalleModalLabel = document.getElementById("categoria-detalle-modalLabel");
     const categoriaDetalleTableBody = document.getElementById("categoriaDetalleTableBody");
@@ -76,6 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const paginationToEl = document.getElementById("pagination_to");
     const paginationWrapper = document.getElementById("pagination_wrapper");
     const paginationList = document.getElementById("pagination_list");
+    const paginationPageSizeSelect = document.getElementById("pagination_page_size");
 
     const userCargo = Number(recetaForm?.dataset?.userCargo || 0);
     const isTecnico = [4, 7].includes(userCargo);
@@ -90,9 +94,10 @@ document.addEventListener("DOMContentLoaded", () => {
         btnInfoCategoriaModal.classList.add("opacity-50", "cursor-not-allowed");
     }
 
-    const PAGE_SIZE = 15;
+    const PAGE_SIZE_OPTIONS = [15, 20, 30, 50];
     const MAX_CANTIDAD = 5000;
     let currentPage = 1;
+    let pageSize = 15;
     let receta = null;
     let detalle = [];
     let cambiosPrecioActuales = [];
@@ -464,6 +469,14 @@ document.addEventListener("DOMContentLoaded", () => {
             renderBody();
             renderPagination();
         });
+        paginationPageSizeSelect?.addEventListener("change", () => {
+            const selectedPageSize = Number(paginationPageSizeSelect.value);
+            if (!PAGE_SIZE_OPTIONS.includes(selectedPageSize)) return;
+            pageSize = selectedPageSize;
+            currentPage = 1;
+            renderBody();
+            renderPagination();
+        });
 
         recetaForm?.addEventListener("submit", guardarReceta);
         btnReloadPrecios?.addEventListener("click", sincronizarPrecios);
@@ -628,6 +641,7 @@ document.addEventListener("DOMContentLoaded", () => {
             receta = data.receta;
             cliente = data.cliente || null;
             detalle = Array.isArray(data.detalle) ? data.detalle : [];
+            actualizarResumenFormulaDesdeCategorias(Array.isArray(data.categorias?.rows) ? data.categorias.rows : []);
             const esEnviada = String(data.receta?.estado || "").toLowerCase() === "enviada";
             const cambiosPrecio = esEnviada && Array.isArray(data.cambios_precio) ? data.cambios_precio : [];
             cambiosPrecioActuales = cambiosPrecio;
@@ -985,11 +999,58 @@ fd.append("condiciones_economicas_dias", payload.condiciones_economicas_dias);
         renderAlertasCambioPrecio(cambiosPrecioActuales, false);
     }
 
+    function parseSubtotalCategoria(value) {
+        const texto = String(value ?? "").replace(/[^\d.,-]/g, "").replace(/,/g, "");
+        const parsed = parseFloat(texto);
+        return Number.isFinite(parsed) ? parsed : 0;
+    }
+
+    function calcularTotalConMargen(subtotal, margenPct) {
+        const subtotalNum = Number(subtotal) || 0;
+        const margenDecimal = (Number(margenPct) || 0) / 100;
+
+        if (margenDecimal >= 1) {
+            return 0;
+        }
+
+        return subtotalNum / (1 - margenDecimal);
+    }
+
+    function actualizarResumenFormulaValores(totalDolares, margenDolares) {
+        const total = format2(decimalAdjust("round", totalDolares, "-2"));
+        const margen = format2(decimalAdjust("round", margenDolares, "-2"));
+        const margenPromedio = totalDolares > 0
+            ? `${format2(decimalAdjust("round", (margenDolares / totalDolares) * 100, "-2"))}%`
+            : "0.00%";
+        if (totalFormulaDolaresEl) totalFormulaDolaresEl.textContent = total;
+        if (totalMargenFormulaDolaresEl) totalMargenFormulaDolaresEl.textContent = margen;
+        if (totalFormulaDolaresResumenEl) totalFormulaDolaresResumenEl.textContent = total;
+        if (totalMargenFormulaDolaresResumenEl) totalMargenFormulaDolaresResumenEl.textContent = margen;
+        if (margenPromedioFormulaEl) margenPromedioFormulaEl.textContent = margenPromedio;
+        if (margenPromedioFormulaResumenEl) margenPromedioFormulaResumenEl.textContent = margenPromedio;
+    }
+
+    function actualizarResumenFormulaDesdeCategorias(rows) {
+        let totalDolares = 0;
+        let margenDolares = 0;
+
+        rows.forEach(row => {
+            if (String(row.moneda || "").toUpperCase() !== "DOLLAR") return;
+            const subtotal = parseSubtotalCategoria(row.subtotal);
+            const margen = Math.min(100, Math.max(0, Number(row.margen) || 0));
+            const total = calcularTotalConMargen(subtotal, margen);
+            totalDolares += total;
+            margenDolares += total - subtotal;
+        });
+
+        actualizarResumenFormulaValores(totalDolares, margenDolares);
+    }
+
     function renderCategoriasRecetaModal(rows, source) {
         if (!recetaCategoriaTableBody) return;
 
         const limpiarResumenFormula = () => {
-            if (totalFormulaDolaresEl) totalFormulaDolaresEl.textContent = "0.00";
+            actualizarResumenFormulaValores(0, 0);
         };
 
         if (alertCategoriaRecetaEl) {
@@ -1011,25 +1072,8 @@ fd.append("condiciones_economicas_dias", payload.condiciones_economicas_dias);
             return;
         }
 
-        const parseSubtotal = value => {
-            const texto = String(value ?? "").replace(/[^\d.,-]/g, "").replace(/,/g, "");
-            const parsed = parseFloat(texto);
-            return Number.isFinite(parsed) ? parsed : 0;
-        };
-
-        const calcularTotalConMargen = (subtotal, margenPct) => {
-            const subtotalNum = Number(subtotal) || 0;
-            const margenDecimal = (Number(margenPct) || 0) / 100;
-
-            if (margenDecimal >= 1) {
-                return 0;
-            }
-
-            return subtotalNum / (1 - margenDecimal);
-        };
-
         recetaCategoriaTableBody.innerHTML = rows.map((row, idx) => {
-            const subtotal = parseSubtotal(row.subtotal);
+            const subtotal = parseSubtotalCategoria(row.subtotal);
             const cantidad = Number(row.cantidad) || 0;
             const margen = Math.min(100, Math.max(0, Number(row.margen) || 0));
             const totalConMargen = calcularTotalConMargen(subtotal, margen);
@@ -1103,13 +1147,7 @@ fd.append("condiciones_economicas_dias", payload.condiciones_economicas_dias);
                     }
                 });
 
-                if (totalFormulaDolaresEl) {
-                    totalFormulaDolaresEl.textContent = format2(decimalAdjust("round", totalDolares, "-2"));
-                }
-
-                if (totalMargenFormulaDolaresEl) {
-                    totalMargenFormulaDolaresEl.textContent = format2(decimalAdjust("round", totalMargenDolares, "-2"));
-                }
+                actualizarResumenFormulaValores(totalDolares, totalMargenDolares);
             };
 
             const actualizarTotalConMargen = () => {
@@ -1584,14 +1622,13 @@ fd.append("condiciones_economicas_dias", payload.condiciones_economicas_dias);
         if (totalItemEl) totalItemEl.textContent = totalItems;
         if (totalSolesEl) totalSolesEl.textContent = format2(decimalAdjust("round", totalSoles, "-2"));
         if (totalDolaresEl) totalDolaresEl.textContent = format2(decimalAdjust("round", totalDolares, "-2"));
-        if (totalPeruEl) totalPeruEl.textContent = format2(decimalAdjust("round", totalPE, "-2"));
         if (totalPeruDolaresEl) totalPeruDolaresEl.textContent = format2(decimalAdjust("round", totalPEDolares, "-2"));
     }
 
     function getVisibleRows() {
         const filtered = getFilteredRows();
-        const startIndex = (currentPage - 1) * PAGE_SIZE;
-        return filtered.slice(startIndex, startIndex + PAGE_SIZE);
+        const startIndex = (currentPage - 1) * pageSize;
+        return filtered.slice(startIndex, startIndex + pageSize);
     }
 
     function getFilteredRows() {
@@ -1909,25 +1946,25 @@ const iconoManual = esPrecioManual
 
     function renderPagination() {
         const totalRows = getFilteredRows().length;
-        const totalPages = Math.max(1, Math.ceil(totalRows / PAGE_SIZE));
+        const totalPages = Math.max(1, Math.ceil(totalRows / pageSize));
 
         if (currentPage > totalPages) {
             currentPage = totalPages;
         }
 
         if (paginationFromEl) {
-            paginationFromEl.textContent = totalRows === 0 ? "0" : String((currentPage - 1) * PAGE_SIZE + 1);
+            paginationFromEl.textContent = totalRows === 0 ? "0" : String((currentPage - 1) * pageSize + 1);
         }
 
         if (paginationToEl) {
-            paginationToEl.textContent = totalRows === 0 ? "0" : String(Math.min(currentPage * PAGE_SIZE, totalRows));
+            paginationToEl.textContent = totalRows === 0 ? "0" : String(Math.min(currentPage * pageSize, totalRows));
         }
 
         if (!paginationWrapper || !paginationList) return;
 
-        paginationWrapper.classList.toggle("d-none", totalRows <= PAGE_SIZE);
+        paginationWrapper.classList.toggle("d-none", totalRows <= pageSize);
 
-        if (totalRows <= PAGE_SIZE) {
+        if (totalRows <= pageSize) {
             paginationList.innerHTML = "";
             return;
         }
@@ -2561,7 +2598,7 @@ const submitBtn = recetaForm?.querySelector("[type='submit']");
             cantidad: clampCantidad(qtyInicial)
         });
 
-        currentPage = Math.ceil(detalle.length / PAGE_SIZE);
+        currentPage = Math.ceil(detalle.length / pageSize);
         renderBody();
         renderPagination();
         calcularTotales();

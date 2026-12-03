@@ -166,8 +166,12 @@ $puedeEditarNombreReceta = (int)($_SESSION['session_cargo'] ?? 0) === 1;
                                             </div>
                                             
                                             <div class="col-lg-3 col-12">
-                                                <p class="text-muted fw-medium fs-14 mb-0"><iconify-icon icon="solar:money-bag-outline" class="text-success"></iconify-icon> <span class="text-dark">Total S/.</span> <span id="total_peru">0.00</span></p>
                                                 <p class="text-muted fw-medium fs-14 mb-0"><iconify-icon icon="solar:dollar-minimalistic-outline" class="text-success"></iconify-icon> <span class="text-dark">Total $</span> <span id="total_peru_dolares">0.00</span></p>
+                                                <?php if ($puedeGestionarCategoriasReceta): ?>
+                                                <p class="text-muted fw-medium fs-14 mb-0">Total + Margen $: <span id="totalFormulaDolaresResumen">0.00</span></p>
+                                                <p class="text-muted fw-medium fs-14 mb-0">Margen $: <span id="totalMargenFormulaDolaresResumen">0.00</span></p>
+                                                <p class="text-muted fw-medium fs-14 mb-0">Margen promedio: <span id="margenPromedioFormulaResumen">0.00%</span></p>
+                                                <?php endif; ?>
                                             </div>
 
                                         </div>
@@ -200,9 +204,19 @@ $puedeEditarNombreReceta = (int)($_SESSION['session_cargo'] ?? 0) === 1;
                             
                                 <div class="card-footer border-0">
                                     <div class="align-items-center justify-content-between row text-center text-sm-start">
-                                        <div class="col-sm">
+                                        <div class="col-sm d-flex flex-column flex-sm-row align-items-center justify-content-center justify-content-sm-start gap-2">
                                             <div class="text-muted" id="pagination_info">
                                                 Showing <span class="fw-semibold" id="pagination_from">1</span> of <span class="fw-semibold" id="pagination_to">15</span> Results
+                                            </div>
+                                            <div class="d-flex align-items-center gap-1">
+                                                <label for="pagination_page_size" class="text-muted mb-0">Mostrar</label>
+                                                <select id="pagination_page_size" class="form-select form-select-sm w-auto" aria-label="Cantidad de ítems por página">
+                                                    <option value="15" selected>15</option>
+                                                    <option value="20">20</option>
+                                                    <option value="30">30</option>
+                                                    <option value="50">50</option>
+                                                </select>
+                                                <span class="text-muted">items</span>
                                             </div>
                                         </div>
                                         <div class="col-sm-auto mt-3 mt-sm-0" id="pagination_wrapper">
@@ -436,6 +450,7 @@ $puedeEditarNombreReceta = (int)($_SESSION['session_cargo'] ?? 0) === 1;
                     <div class="me-auto d-flex align-items-center gap-4 flex-wrap">
                         <div class="small text-muted fw-semibold">Total + Margen $: <span id="totalFormulaDolares">0.00</span></div>
                         <div class="small text-muted fw-semibold">Margen $: <span id="totalMargenFormulaDolares">0.00</span></div>
+                        <div class="small text-muted fw-semibold">Margen promedio: <span id="margenPromedioFormula">0.00%</span></div>
                     </div>
                     <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cerrar</button>
                     <button type="button" class="btn btn-warning" id="btnGuardarRecetaCategoria">Guardar</button>
@@ -567,7 +582,7 @@ $puedeEditarNombreReceta = (int)($_SESSION['session_cargo'] ?? 0) === 1;
     <script src="./assets/js/vendor.min.js"></script>
     <script src="./assets/js/app.js?v=1.7"></script>
     <script src="./assets/js/formUtils.js?v=2.1"></script>
-    <script src="./assets/js/receta_form.js?v=4.6"></script>
+    <script src="./assets/js/receta_form.js?v=4.8"></script>
     <script src="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/alertify.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/blueimp-md5/2.19.0/js/md5.min.js"></script>
 </body>

@@ -1434,7 +1434,7 @@ rc.tiempo_entrega AS cliente_tiempo_entrega,
     public function usuarioPuedeEditarIngenieria(int $cargo, string $estado): bool
     {
         $estadoNormalizado = mb_strtolower(trim($estado), 'UTF-8');
-        if ($estadoNormalizado === 'ganado') return $cargo === 6;
+        if ($estadoNormalizado === 'ganado') return in_array($cargo, [1, 3, 6, 8], true);
         if ($estadoNormalizado === 'ganado - prevalidacion') return in_array($cargo, [1, 3], true);
         return false;
     }

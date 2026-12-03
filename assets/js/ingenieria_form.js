@@ -248,10 +248,15 @@ document.addEventListener("DOMContentLoaded", () => {
         return Math.min(MAX_CANTIDAD, Math.max(1, parsed));
     }
 
+    function estadoIngenieriaNormalizado() {
+        return String(receta?.estado || "").trim().toLocaleUpperCase("es");
+    }
+
     function puedeEditarIngenieria() {
+        const estado = estadoIngenieriaNormalizado();
         return Boolean(receta) && (
-            (userCargo === 6 && String(receta.estado || "").trim() === "GANADO")
-            || ([1, 3].includes(userCargo) && String(receta.estado || "").trim() === "GANADO - PREVALIDACION")
+            ([1, 3, 6, 8].includes(userCargo) && estado === "GANADO")
+            || ([1, 3].includes(userCargo) && estado === "GANADO - PREVALIDACION")
         );
     }
 
@@ -422,7 +427,7 @@ document.addEventListener("DOMContentLoaded", () => {
         setText(fields.usuario, receta.usuario);
         setText(fields.aprobador, receta.usuario_aprobador);
         const estadoActual = String(receta.estado || "GANADO").trim();
-        const estadoNormalizado = estadoActual.toLocaleUpperCase("es");
+        const estadoNormalizado = estadoIngenieriaNormalizado();
         const claseEstado = estadoNormalizado === "GANADO"
             ? "badge-outline-info"
             : estadoNormalizado === "GANADO - PREVALIDACION"
@@ -448,8 +453,8 @@ document.addEventListener("DOMContentLoaded", () => {
             fields.btnGuardarIngenieria.classList.toggle("disabled", !puedeEditarIngenieria());
             fields.btnGuardarIngenieria.setAttribute("aria-disabled", !puedeEditarIngenieria() ? "true" : "false");
         }
-        btnPrevalidarIngenieria?.classList.toggle("d-none", !(userCargo === 6 && String(receta.estado || "").trim() === "GANADO"));
-        btnAbrirValidarIngenieria?.classList.toggle("d-none", !([1, 3].includes(userCargo) && String(receta.estado || "").trim() === "GANADO - PREVALIDACION"));
+        btnPrevalidarIngenieria?.classList.toggle("d-none", !(userCargo === 6 && estadoNormalizado === "GANADO"));
+        btnAbrirValidarIngenieria?.classList.toggle("d-none", !([1, 3, 8].includes(userCargo) && estadoNormalizado === "GANADO - PREVALIDACION"));
         tipoAgregadoRadios.forEach(radio => {
             radio.disabled = !puedeEditarIngenieria() || (userCargo === 6 && radio.value !== "normal");
         });
@@ -774,7 +779,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     async function prevalidarIngenieria() {
-        if (userCargo !== 6 || String(receta?.estado || "").trim() !== "GANADO") {
+        if (userCargo !== 6 || estadoIngenieriaNormalizado() !== "GANADO") {
             alertify.error("Solo Ingeniería puede prevalidar recetas en estado GANADO");
             return;
         }
@@ -832,8 +837,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     async function validarYAsignarCompra() {
         const compradorId = Number(usuarioComprasAsignado?.value || 0);
-        if (![1, 3].includes(userCargo) || String(receta?.estado || "").trim() !== "GANADO - PREVALIDACION") {
-            alertify.error("Solo Administración o Supervisión pueden validar una prevalidación");
+        if (![1, 3, 8].includes(userCargo) || estadoIngenieriaNormalizado() !== "GANADO - PREVALIDACION") {
+            alertify.error("Solo Administración, Supervisión o Coordinación pueden validar una prevalidación");
             return;
         }
         if (!compradorId) {
