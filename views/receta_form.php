@@ -166,10 +166,9 @@ $puedeEditarNombreReceta = (int)($_SESSION['session_cargo'] ?? 0) === 1;
                                             </div>
                                             
                                             <div class="col-lg-3 col-12">
-                                                <p class="text-muted fw-medium fs-14 mb-0"><iconify-icon icon="solar:dollar-minimalistic-outline" class="text-success"></iconify-icon> <span class="text-dark">Total $</span> <span id="total_peru_dolares">0.00</span></p>
+                                                <p class="text-muted fw-medium fs-14 mb-0"><iconify-icon icon="solar:dollar-minimalistic-outline" class="text-success"></iconify-icon> <span class="text-dark">Costo Total $</span> <span id="total_peru_dolares">0.00</span></p>
                                                 <?php if ($puedeGestionarCategoriasReceta): ?>
-                                                <p class="text-muted fw-medium fs-14 mb-0">Total + Margen $: <span id="totalFormulaDolaresResumen">0.00</span></p>
-                                                <p class="text-muted fw-medium fs-14 mb-0">Margen $: <span id="totalMargenFormulaDolaresResumen">0.00</span></p>
+                                                <p class="text-muted fw-medium fs-14 mb-0">Precio Venta $: <span id="totalFormulaDolaresResumen">0.00</span></p>
                                                 <p class="text-muted fw-medium fs-14 mb-0">Margen promedio: <span id="margenPromedioFormulaResumen">0.00%</span></p>
                                                 <?php endif; ?>
                                             </div>
